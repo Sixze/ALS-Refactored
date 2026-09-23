@@ -165,11 +165,10 @@ UScriptStruct* FAlsRootMotionSource_Mantling::GetScriptStruct() const
 
 FString FAlsRootMotionSource_Mantling::ToSimpleString() const
 {
-	TStringBuilder<256> StringBuilder{
-		InPlace, ALS_GET_TYPE_STRING_ANSI(FAlsRootMotionSource_Mantling), ANSITEXTVIEW(" ("), InstanceName, ANSITEXTVIEW(", "), LocalID, ')'
+	return FString{
+		WriteToString<256>(ALS_GET_TYPE_STRING_ANSI(FAlsRootMotionSource_Mantling),
+		                   ANSITEXTVIEW(" ("), InstanceName, ANSITEXTVIEW(", "), LocalID, ')')
 	};
-
-	return FString{StringBuilder};
 }
 
 void FAlsRootMotionSource_Mantling::AddReferencedObjects(FReferenceCollector& Collector)

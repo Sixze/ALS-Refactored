@@ -15,11 +15,9 @@ FString UAlsAnimNotifyState_SetLocomotionAction::GetNotifyName_Implementation() 
 	// For some reason editor cuts off some characters at the end of the string, so to avoid this we insert a bunch of spaces.
 	// TODO Check the need for this hack in future engine versions.
 
-	TStringBuilder<128> NotifyNameBuilder{
-		InPlace, ANSITEXTVIEW("Als Set Locomotion Action: "), LocomotionAction.GetTagName(), ANSITEXTVIEW("                ")
+	return FString{
+		WriteToString<128>(ANSITEXTVIEW("Als Set Locomotion Action: "), LocomotionAction.GetTagName(), ANSITEXTVIEW("                "))
 	};
-
-	return FString{NotifyNameBuilder};
 }
 
 void UAlsAnimNotifyState_SetLocomotionAction::NotifyBegin(USkeletalMeshComponent* Mesh, UAnimSequenceBase* Sequence,

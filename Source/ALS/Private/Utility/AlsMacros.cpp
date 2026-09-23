@@ -92,31 +92,31 @@ namespace AlsEnsure
 		return !GIgnoreDebugger && EnsureBreakEnabledConsoleVariable->GetBool();
 #endif
 	}
+}
 
-	bool UE_COLD UE_DEBUG_SECTION Execute(std::atomic<uint8>& bExecuted, const FAlsEnsureInfo& EnsureInfo)
+bool UE_COLD UE_DEBUG_SECTION AlsEnsure::Execute(std::atomic<uint8>& bExecuted, const FAlsEnsureInfo& EnsureInfo)
+{
+	return CanExecute(bExecuted, EnsureInfo) && ExecuteInternal(EnsureInfo, TEXT(""));
+}
+
+bool UE_COLD UE_DEBUG_SECTION AlsEnsure::ExecuteFormat(std::atomic<uint8>& bExecuted, const FAlsEnsureInfo& EnsureInfo,
+                                                       const TCHAR* Format, ...)
+{
+	if (!CanExecute(bExecuted, EnsureInfo))
 	{
-		return CanExecute(bExecuted, EnsureInfo) && ExecuteInternal(EnsureInfo, TEXT(""));
+		return false;
 	}
 
-	bool UE_COLD UE_DEBUG_SECTION ExecuteFormat(std::atomic<uint8>& bExecuted, const FAlsEnsureInfo& EnsureInfo,
-	                                            const TCHAR* Format, ...)
-	{
-		if (!CanExecute(bExecuted, EnsureInfo))
-		{
-			return false;
-		}
+	static UE::FWordMutex FormatMutex;
+	static constexpr auto MessageSize{std::numeric_limits<uint16>::max()};
+	static TStaticArray<TCHAR, MessageSize> Message;
 
-		static UE::FWordMutex FormatMutex;
-		static constexpr auto MessageSize{std::numeric_limits<uint16>::max()};
-		static TStaticArray<TCHAR, MessageSize> Message;
+	// ReSharper disable once CppLocalVariableWithNonTrivialDtorIsNeverUsed
+	UE::TUniqueLock Lock{FormatMutex};
 
-		// ReSharper disable once CppLocalVariableWithNonTrivialDtorIsNeverUsed
-		UE::TUniqueLock Lock{FormatMutex};
+	GET_TYPED_VARARGS(TCHAR, Message.GetData(), MessageSize, FormattedMessageSize - 1, Format, Format);
 
-		GET_TYPED_VARARGS(TCHAR, Message.GetData(), MessageSize, FormattedMessageSize - 1, Format, Format);
-
-		return ExecuteInternal(EnsureInfo, Message.GetData());
-	}
+	return ExecuteInternal(EnsureInfo, Message.GetData());
 }
 
 #endif

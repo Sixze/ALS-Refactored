@@ -18,11 +18,9 @@ FString UAlsAnimNotify_SetGroundedEntryMode::GetNotifyName_Implementation() cons
 	// For some reason editor cuts off some characters at the end of the string, so to avoid this we insert a bunch of spaces.
 	// TODO Check the need for this hack in future engine versions.
 
-	TStringBuilder<128> NotifyNameBuilder{
-		InPlace, ANSITEXTVIEW("Als Set Grounded Entry Mode: "), GroundedEntryMode.GetTagName(), ANSITEXTVIEW("                ")
+	return FString{
+		WriteToString<128>(ANSITEXTVIEW("Als Set Grounded Entry Mode: "), GroundedEntryMode.GetTagName(), ANSITEXTVIEW("                "))
 	};
-
-	return FString{NotifyNameBuilder};
 }
 
 void UAlsAnimNotify_SetGroundedEntryMode::Notify(USkeletalMeshComponent* Mesh, UAnimSequenceBase* Sequence,

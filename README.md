@@ -42,6 +42,7 @@ For more information, see the [Releases](https://github.com/Sixze/ALS-Refactored
 
 | Plugin Version                                                            | Unreal Engine Version           |
 |---------------------------------------------------------------------------|---------------------------------|
+| `main` branch                                                             | 5.8                             |
 | [4.17](https://github.com/Sixze/ALS-Refactored/releases/tag/4.17)         | 5.7                             |
 | [4.16](https://github.com/Sixze/ALS-Refactored/releases/tag/4.16)         | 5.6                             |
 | [4.15](https://github.com/Sixze/ALS-Refactored/releases/tag/4.15)         | 5.5                             |

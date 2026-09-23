@@ -61,11 +61,9 @@ FString UAlsAnimNotify_FootstepEffects::GetNotifyName_Implementation() const
 	// For some reason editor cuts off some characters at the end of the string, so to avoid this we insert a bunch of spaces.
 	// TODO Check the need for this hack in future engine versions.
 
-	TStringBuilder<64> NotifyNameBuilder{
-		InPlace, ANSITEXTVIEW("Als Footstep Effects: "), AlsEnumUtility::GetNameStringByValue(FootBone), ANSITEXTVIEW("        ")
+	return FString{
+		WriteToString<64>(ANSITEXTVIEW("Als Footstep Effects: "), AlsEnumUtility::GetNameStringByValue(FootBone), ANSITEXTVIEW("        "))
 	};
-
-	return FString{NotifyNameBuilder};
 }
 
 #if WITH_EDITOR

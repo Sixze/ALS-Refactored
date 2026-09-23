@@ -1,5 +1,8 @@
 ﻿#include "Utility/AlsLog.h"
 
-const FName AlsLog::MessageLogName{ANSITEXTVIEW("Als")};
+namespace AlsLog
+{
+	const FName MessageLogName{ANSITEXTVIEW("Als")};
+}
 
 DEFINE_LOG_CATEGORY(LogAls)
