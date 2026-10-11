@@ -23,8 +23,8 @@
 
 #include UE_INLINE_GENERATED_CPP_BY_NAME(AlsAnimationInstance)
 
-ALS_DEFINE_PRIVATE_MEMBER_ACCESSOR(AlsGetAnimationCurvesAccessor, &FAnimInstanceProxy::GetAnimationCurves,
-                                   const TMap<FName, float>& (FAnimInstanceProxy::*)(EAnimCurveType) const)
+ALS_DEFINE_PRIVATE_MEMBER_ACCESSOR(AlsGetAnimationCurvesAccessor, FAnimInstanceProxy, GetAnimationCurves,
+                                   const TMap<FName, float>&(EAnimCurveType) const)
 
 void UAlsAnimationInstance::NativeInitializeAnimation()
 {
